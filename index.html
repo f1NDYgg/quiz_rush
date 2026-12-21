@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SCREENS -->
+
+<!-- shapes and icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+
+  <symbol id="s-smiley" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="currentColor" />
+    <ellipse cx="34" cy="41" rx="6.2" ry="8.2" fill="var(--ink)" />
+    <ellipse cx="66" cy="41" rx="6.2" ry="8.2" fill="var(--ink)" />
+    <path d="M 28 60 Q 50 78 72 60" fill="none" stroke="var(--ink)" stroke-width="6.5" stroke-linecap="round" />
+  </symbol>
+
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.5 3.5 6.5-7.5" fill="none" stroke="var(--tick-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+<!-- ================= 1. HOME ================= -->
+<section class="screen" id="home" aria-labelledby="home-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <button class="link" type="button" data-goto="how">How it works</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--home">
+    <p class="eyebrow">Browser quiz · 1–4 players</p>
+    <h1 class="title" id="home-title">The web dev quiz you play together.</h1>
+
+    <div class="hero-shapes" aria-hidden="true">
+      <span class="hero-shape player-1"><svg class="shape shape--lg"><use href="#s-smiley"/></svg></span>
+      <span class="hero-shape player-2"><svg class="shape shape--lg"><use href="#s-smiley"/></svg></span>
+      <span class="hero-shape player-3"><svg class="shape shape--lg"><use href="#s-smiley"/></svg></span>
+      <span class="hero-shape player-4"><svg class="shape shape--lg"><use href="#s-smiley"/></svg></span>
+    </div>
+
+    <p class="lead">1–4 players, one browser. Pick a subject, take turns and beat the clock.</p>
+
+    <div class="button-row">
+      <button class="btn btn--primary" type="button" data-goto="players">Play <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <button class="btn btn--secondary" type="button" data-goto="how">How it works</button>
+    </div>
+
+    <ol class="steps">
+      <li><span class="step__num">01</span><span class="step__title">Add players</span><span class="step__text">1 to 4 players share one browser.</span></li>
+      <li><span class="step__num">02</span><span class="step__title">Pick a subject</span><span class="step__text">HTML, CSS, JS or a mix. 3 to 5 questions each.</span></li>
+      <li><span class="step__num">03</span><span class="step__title">Beat the clock</span><span class="step__text">Answer on your turn. Every correct answer is +10.</span></li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ================= 2. PLAYERS ================= -->
+<section class="screen" id="players" hidden aria-labelledby="players-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <span class="header-meta">Step 1 / 2</span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--players">
+    <div class="page-heading">
+      <h1 class="title" id="players-title">Who’s playing?</h1>
+      <p class="subtitle">Add 1 to 4 players. Each one gets a colour and a shape.</p>
+    </div>
+    <ul class="player-list" id="player-list"></ul>
+    <div class="actions">
+      <p class="note" id="player-count"></p>
+      <button class="btn btn--primary" type="button" data-goto="subject">Next: subject <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 3. SUBJECT AND LENGTH ================= -->
+<section class="screen" id="subject" hidden aria-labelledby="subject-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <span class="header-meta">Step 2 / 2</span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--subject">
+    <div class="page-heading">
+      <h1 class="title" id="subject-title">Pick a subject</h1>
+      <p class="subtitle">Then choose how long the game should be.</p>
+    </div>
+
+<div class="choice-group" role="radiogroup" aria-labelledby="subject-label">
+  <p class="eyebrow" id="subject-label">Subject</p>
+  <div class="choice-grid" id="subject-options">
+    <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="html"><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">&lt;/&gt;</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">HTML</span><span class="choice__text">Tags, forms, structure</span></span></span></label>
+    <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="css"><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">{ }</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">CSS</span><span class="choice__text">Selectors, layout, colour</span></span></span></label>
+    <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="js" checked><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">() =&gt;</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">JS</span><span class="choice__text">Logic, DOM, events</span></span></span></label>
+    <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="mixed"><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">*</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">Mixed</span><span class="choice__text">A bit of everything</span></span></span></label>
+  </div>
+</div>
+
+<div class="choice-group" role="radiogroup" aria-labelledby="rounds-label">
+  <p class="eyebrow" id="rounds-label">Questions per player</p>
+  <div class="choice-grid" id="length-options">
+    <label class="choice choice--round"><input class="choice__input visually-hidden" type="radio" name="questions" value="3" checked><span class="choice__body"><span class="round__number">3</span><span><span class="round__name">Easy</span><span class="round__hint">per player</span></span></span></label>
+    <label class="choice choice--round"><input class="choice__input visually-hidden" type="radio" name="questions" value="4"><span class="choice__body"><span class="round__number">4</span><span><span class="round__name">Medium</span><span class="round__hint">per player</span></span></span></label>
+    <label class="choice choice--round"><input class="choice__input visually-hidden" type="radio" name="questions" value="5"><span class="choice__body"><span class="round__number">5</span><span><span class="round__name">Hard</span><span class="round__hint">per player</span></span></span></label>
+  </div>
+</div>
+
+<p class="note" id="summary"></p>
+<div class="actions">
+    <button class="btn btn--secondary" type="button" data-goto="players"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to players</button>
+    <button class="btn btn--primary" type="button" id="start-game">Start game</button>
+</div>
+</section>
+
+
+<!-- ================= 4. GAMEPLAY ================= -->
+<section class="screen" id="game" hidden aria-labelledby="game-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <span class="header-meta" id="game-meta"></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--game">
+    <div class="turn-row">
+      <p class="turn" id="game-title" tabindex="-1"></p>
+      <p class="score-chip">
+        <span class="score-chip__label">Score</span>
+        <strong class="score-chip__value" id="score-value">0</strong>
+      </p>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer" id="timer" role="timer" aria-label="seconds left" style="--time-left: 1">
+      <svg class="timer__ring" viewBox="0 0 132 132" aria-hidden="true">
+        <circle class="timer__track" cx="66" cy="66" r="58"/>
+        <circle class="timer__fill" cx="66" cy="66" r="58"/>
+      </svg>
+      <div class="timer__label"><span class="timer__number" id="timer-number"></span><span class="timer__unit">seconds</span></div>
+    </div>
+
+    <h2 class="question" id="question-text"></h2>
+
+    <div class="answers" id="answers" role="radiogroup" aria-labelledby="question-text"></div>
+
+
+    <div class="submit-area">
+      <button class="btn btn--primary" type="button" id="action-button" disabled>Submit answer</button>
+      <p class="note" id="action-note">Pick an answer, then press Submit. You can change it until time runs out.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 5. RESULTS ================= -->
+<section class="screen" id="results" hidden aria-labelledby="results-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--results">
+    <div class="winners">
+      <p class="eyebrow" id="winners-label"></p>
+      <h1 class="winners__names" id="results-title"></h1>
+      <p class="winners__text" id="winners-text"></p>
+    </div>
+
+    <p class="eyebrow">Final standings</p>
+    <ol class="standings" id="standings"></ol>
+
+    <div class="actions">
+      <button class="btn btn--secondary" type="button" data-goto="review">Review answers</button>
+      <button class="btn btn--primary" type="button" data-goto="players">New game</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 6. REVIEW ================= -->
+<section class="screen" id="review" hidden aria-labelledby="review-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <span class="header-meta" id="review-meta"></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--review">
+    <div class="page-heading">
+      <h1 class="title title--sm" id="review-title">Review answers</h1>
+      <p class="subtitle">See what was right and what each player picked.</p>
+    </div>
+
+<div class="legend">
+      <span class="legend__item"><svg class="tick" style="width:20px;height:20px" aria-hidden="true"><use href="#tick"/></svg>Correct answer</span>
+      <span class="legend__item">
+        <span class="player-1"><svg class="shape shape--md" aria-hidden="true"><use href="#s-smiley"/></svg></span>
+        <span class="player-2"><svg class="shape shape--md" aria-hidden="true"><use href="#s-smiley"/></svg></span>
+        <span class="player-3"><svg class="shape shape--md" aria-hidden="true"><use href="#s-smiley"/></svg></span>
+        <span class="player-4"><svg class="shape shape--md" aria-hidden="true"><use href="#s-smiley"/></svg></span>
+        Who picked it
+      </span>
+    </div>
+
+    <div class="review-grid" id="review-grid"></div>
+
+    <div class="actions">
+      <button class="btn btn--secondary" type="button" data-goto="results">Back to results</button>
+      <button class="btn btn--primary" type="button" data-goto="players">New game</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 7. HOW IT WORKS ================= -->
+<section class="screen" id="how" hidden aria-labelledby="how-title">
+  <header class="screen__header">
+    <a class="logo" href="#home" data-goto="home" aria-label="Quiz Rush, home">
+      <span class="logo__dots" aria-hidden="true"><i class="player-1"></i><i class="player-2"></i><i class="player-3"></i><i class="player-4"></i></span>
+      Quiz Rush
+    </a>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="icon icon--theme icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--theme icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="screen__main screen__main--how">
+    <div class="page-heading">
+      <h1 class="title" id="how-title">How it works</h1>
+      <p class="subtitle">Four quick steps from the first player to the final score.</p>
+    </div>
+
+    <ol class="how-list">
+      <li class="how-card player-1">
+        <span class="how-card__num">1</span>
+        <div class="how-card__body">
+          <h2 class="how-card__title">Add players</h2>
+          <p class="how-card__text">1 to 4 players share one browser. Each player gets their own colour and shape.</p>
+        </div>
+        <div class="how-card__visual" aria-hidden="true">
+          <svg class="shape shape--md player-1"><use href="#s-smiley"/></svg>
+          <svg class="shape shape--md player-2"><use href="#s-smiley"/></svg>
+          <svg class="shape shape--md player-3"><use href="#s-smiley"/></svg>
+          <svg class="shape shape--md player-4"><use href="#s-smiley"/></svg>
+        </div>
+      </li>
+
+      <li class="how-card player-2">
+        <span class="how-card__num">2</span>
+        <div class="how-card__body">
+          <h2 class="how-card__title">Choose subject and length</h2>
+          <p class="how-card__text">Pick HTML, CSS, JS or Mixed, then 3, 4 or 5 questions for each player.</p>
+        </div>
+        <div class="how-card__visual" aria-hidden="true">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">Mixed</span>
+        </div>
+      </li>
+
+      <li class="how-card player-3">
+        <span class="how-card__num">3</span>
+        <div class="how-card__body">
+          <h2 class="how-card__title">Take turns</h2>
+          <p class="how-card__text">On your turn pick one of four answers. You can change it until the timer ends, then submit. If time runs out, your current choice is sent. You can review all answers afterward on the review screen.</p>
+        </div>
+        <div class="how-card__visual" aria-hidden="true"><span class="time-pill">0:12</span></div>
+      </li>
+
+      <li class="how-card player-4">
+        <span class="how-card__num">4</span>
+        <div class="how-card__body">
+          <h2 class="how-card__title">Score and win</h2>
+          <p class="how-card__text">A correct answer is worth 10 points, no answer means no points. The highest score wins, and ties share the win.</p>
+        </div>
+        <div class="how-card__visual" aria-hidden="true"><span class="points">+10</span><span class="points-note">per correct<br>answer</span></div>
+      </li>
+    </ol>
+
+    <div class="actions">
+      <button class="btn btn--secondary" type="button" data-goto="home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+      <button class="btn btn--primary" type="button" data-goto="players">Play <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
