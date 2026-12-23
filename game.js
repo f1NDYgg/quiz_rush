@@ -269,7 +269,7 @@ function showTurn() {
   submitButton.textContent = "Submit answer";
   submitButton.disabled = true;
   document.querySelector("#action-note").textContent =
-    "Pick an answer, then press Submit. You can change it until time runs out.";
+    "Pick an answer, then press Submit (Enter). You can change it until time runs out.";
   for (let i = 0; i < question.answers.length; i++) {
     const text = question.answers[i];
     const label = document.createElement("label"); // label cuz it makes clicking anywhere possible
@@ -410,7 +410,7 @@ function showReveal(question, correct, timedOut) {
     if (game.submitted) submitButton.disabled = false;
   }, 500);
   document.querySelector("#action-note").textContent =
-    "Take your time, then press the button.";
+    "Take your time, then press the button (or Enter).";
 }
 
 function nextTurn() {
@@ -421,6 +421,25 @@ function nextTurn() {
     finishGame();
   }
 }
+
+// KEYBOARD: keys 1 to 4 pick an answer, Enter presses the button
+document.addEventListener("keydown", function (event) {
+  if (document.querySelector("#game").hidden) return; // only on the game screen
+  if (event.repeat) return; // holding a key down does nothing
+  const tag = event.target.tagName;
+  if (tag === "BUTTON" || tag === "A") return; // they already react to Enter
+  if (event.target.type === "text") return; // someone is typing a name
+
+  if (event.key === "Enter") {
+    if (!submitButton.disabled) submitButton.click();
+    return;
+  }
+  const index = Number(event.key) - 1; // key "1" is answer number 0
+  const cards = answersBox.querySelectorAll(".answer");
+  if (index >= 0 && index < cards.length && !game.submitted) {
+    cards[index].querySelector("input").click();
+  }
+});
 
 function finishGame() {
   showResults(); // Build the winner banner and standings
