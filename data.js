@@ -1,22 +1,14 @@
-
-
 const GAME_DATA = {
   "settings": {
     "secondsPerQuestion": 20,
     "pointsPerCorrectAnswer": 10,
-    "minPlayers": 1,
     "maxPlayers": 4,
-    "defaultQuestionsPerPlayer": 3,
-    "defaultSubject": "html"
+    "defaultQuestionsPerPlayer": 3
   },
-
-
 
   "subjects": [
     {
       "id": "html",
-      "title": "HTML",
-      "description": "Tags, forms, structure",
       "questions": [
         {"question": "Which tag creates a hyperlink?", "answers": ["<a>", "<link>", "<href>", "<nav>"], "correct": 0},
         {"question": "Which tag defines the main, top-level heading of a page?", "answers": ["<head>", "<h1>", "<header>", "<h6>"], "correct": 1},
@@ -43,8 +35,6 @@ const GAME_DATA = {
 
     {
       "id": "css",
-      "title": "CSS",
-      "description": "Selectors, layout, colour",
       "questions": [
         {"question": "Which property changes the text colour?", "answers": ["color", "font-color", "text-color", "foreground"], "correct": 0},
         {"question": "Which property sets the background colour?", "answers": ["bgcolor", "background-color", "color-background", "fill"], "correct": 1},
@@ -71,8 +61,6 @@ const GAME_DATA = {
 
     {
       "id": "js",
-      "title": "JS",
-      "description": "Logic, DOM, events",
       "questions": [
         {"question": "Which keyword declares a variable that cannot be reassigned?", "answers": ["var", "let", "const", "static"], "correct": 2},
         {"question": "How do you print a message to the browser console?", "answers": ["print(\"Hi\")", "echo \"Hi\"", "System.out.println(\"Hi\")", "console.log(\"Hi\")"], "correct": 3},
@@ -99,8 +87,6 @@ const GAME_DATA = {
 
     {
       "id": "mixed",
-      "title": "Mixed",
-      "description": "A bit of everything",
       "mixOf": ["html", "css", "js"]
     }
   ]

@@ -95,7 +95,7 @@
   <div class="screen__main screen__main--players">
     <div class="page-heading">
       <h1 class="title" id="players-title">Who’s playing?</h1>
-      <p class="subtitle">Add 1 to 4 players. Each one gets a colour and a shape.</p>
+      <p class="subtitle">Add 1 to 4 players. Each one gets a colour.</p>
     </div>
     <ul class="player-list" id="player-list"></ul>
     <div class="actions">
@@ -130,7 +130,7 @@
 
 <div class="choice-group" role="radiogroup" aria-labelledby="subject-label">
   <p class="eyebrow" id="subject-label">Subject</p>
-  <div class="choice-grid" id="subject-options">
+  <div class="choice-grid">
     <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="html"><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">&lt;/&gt;</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">HTML</span><span class="choice__text">Tags, forms, structure</span></span></span></label>
     <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="css"><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">{ }</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">CSS</span><span class="choice__text">Selectors, layout, colour</span></span></span></label>
     <label class="choice"><input class="choice__input visually-hidden" type="radio" name="subject" value="js" checked><span class="choice__body"><span class="choice__top"><span class="choice__glyph" aria-hidden="true">() =&gt;</span><svg class="tick" aria-hidden="true"><use href="#tick"/></svg></span><span><span class="choice__title">JS</span><span class="choice__text">Logic, DOM, events</span></span></span></label>
@@ -140,7 +140,7 @@
 
 <div class="choice-group" role="radiogroup" aria-labelledby="rounds-label">
   <p class="eyebrow" id="rounds-label">Questions per player</p>
-  <div class="choice-grid" id="length-options">
+  <div class="choice-grid">
     <label class="choice choice--round"><input class="choice__input visually-hidden" type="radio" name="questions" value="3" checked><span class="choice__body"><span class="round__number">3</span><span><span class="round__name">Easy</span><span class="round__hint">per player</span></span></span></label>
     <label class="choice choice--round"><input class="choice__input visually-hidden" type="radio" name="questions" value="4"><span class="choice__body"><span class="round__number">4</span><span><span class="round__name">Medium</span><span class="round__hint">per player</span></span></span></label>
     <label class="choice choice--round"><input class="choice__input visually-hidden" type="radio" name="questions" value="5"><span class="choice__body"><span class="round__number">5</span><span><span class="round__name">Hard</span><span class="round__hint">per player</span></span></span></label>
@@ -175,7 +175,7 @@
     <div class="turn-row">
       <p class="turn" id="game-title" tabindex="-1"></p>
       <p class="score-chip">
-        <span class="score-chip__label">Score</span>
+        <span>Score</span>
         <strong class="score-chip__value" id="score-value">0</strong>
       </p>
     </div>
@@ -304,7 +304,7 @@
         <span class="how-card__num">1</span>
         <div class="how-card__body">
           <h2 class="how-card__title">Add players</h2>
-          <p class="how-card__text">1 to 4 players share one browser. Each player gets their own colour and shape.</p>
+          <p class="how-card__text">1 to 4 players share one browser. Each player gets their own colour.</p>
         </div>
         <div class="how-card__visual" aria-hidden="true">
           <svg class="shape shape--md player-1"><use href="#s-smiley"/></svg>

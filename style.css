@@ -59,7 +59,6 @@
   color-scheme: dark;
 }
 
-
 .shape {
   width: var(--size, 24px);
   height: var(--size, 24px);
@@ -68,10 +67,8 @@
   fill: currentColor;
   color: var(--player);
 }
-.shape--sm { --size: 16px; }
 .shape--md { --size: 28px; }
 .shape--lg { --size: 46px; }
-
 
 /*BASE*/
 
@@ -119,7 +116,6 @@ button { cursor: pointer; }
 .player-2 { --player: var(--p2); --player-tint: var(--p2-tint); }
 .player-3 { --player: var(--p3); --player-tint: var(--p3-tint); }
 .player-4 { --player: var(--p4); --player-tint: var(--p4-tint); }
-
 
 /*SCREENS AND PAGE LAYOUT*/
 
@@ -200,7 +196,6 @@ button { cursor: pointer; }
   padding-top: 24px;
 }
 
-
 /* SHARED COMPONENTS */
 
 /* theme switch button (icon swaps with the theme) */
@@ -258,7 +253,6 @@ button { cursor: pointer; }
 .icon--lg { --size: 26px; }
 .icon--theme { --size: 22px; }
 
-
 .tick { width: 24px; height: 24px; flex: none; color: var(--ink); --tick-fg: var(--surface); }
 
 .icon-button {
@@ -293,8 +287,6 @@ button { cursor: pointer; }
   text-transform: uppercase;
   color: var(--muted);
 }
-
-
 
 /* Long words (code in questions, long player names) wrap instead of widening the page */
 .question,
@@ -358,7 +350,6 @@ button { cursor: pointer; }
 .round__name { display: block; font-size: 17px; font-weight: 700; }
 .round__hint { display: block; font-size: 13px; color: var(--muted); }
 
-
 /*HOME */
 
 .hero-shapes { display: flex; gap: 12px; align-items: center; }
@@ -387,7 +378,6 @@ button { cursor: pointer; }
 .step__num { display: block; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
 .step__title { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 700; }
 .step__text { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); }
-
 
 /* PLAYERS*/
 
@@ -431,7 +421,6 @@ button { cursor: pointer; }
   font-size: 17px;
   font-weight: 700;
 }
-
 
 /* GAMEPLAY .player-1 2 3 4*/
 
@@ -515,10 +504,6 @@ button { cursor: pointer; }
 .answer__input:focus-visible + .answer__body { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .answer__text { flex: 1 1 auto; min-width: 0; }
-.answer__icon { width: 26px; height: 26px; flex: none; --tick-fg: var(--surface); }
-
-
-
 
 /* Turn banner and the active player's score */
 .turn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
@@ -538,7 +523,6 @@ button { cursor: pointer; }
 }
 .score-chip__value { font-size: 22px; font-weight: 800; color: var(--ink); }
 
-
 .submit-area {
   margin-top: auto;
   display: flex;
@@ -548,7 +532,6 @@ button { cursor: pointer; }
   padding-top: 12px;
 }
 .submit-area .note { font-size: 14px; }
-
 
 /* RESULTS*/
 
@@ -597,7 +580,6 @@ button { cursor: pointer; }
 .bar__fill { width: var(--pct, 0%); height: 100%; border-radius: 3px; background: var(--player); }
 .standing__score { min-width: 84px; font-size: 24px; font-weight: 600; text-align: right; }   /* same width in every row, so all bars have the same track length */
 .standing__score small { margin-left: 4px; font-size: 14px; font-weight: 500; color: var(--muted); }
-
 
 /* REVIEW  */
 
@@ -659,9 +641,7 @@ button { cursor: pointer; }
 .review-answer.is-picked { border-color: var(--player); }
 .review-answer.is-correct { border-color: var(--ink); }
 
-
 .qcard__note { font-size: 14px; color: var(--muted); }
-
 
 /* HOW IT WORKS */
 
@@ -678,7 +658,6 @@ button { cursor: pointer; }
   text-align: left;
 }
 .how-card__num {
-
 
   width: 48px;
   height: 48px;
@@ -707,9 +686,6 @@ button { cursor: pointer; }
 .points { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--player); }
 .points-note { font-size: 13px; line-height: 1.3; color: var(--muted); }
 
-
-
-
 /* MOBILES AND MOTION  */
 
 @media (max-width: 600px) {
@@ -723,7 +699,6 @@ button { cursor: pointer; }
   .standing__score { min-width: 64px; font-size: 20px; }
   .link { display: none; }
 }
-
 
 @media (prefers-reduced-motion: no-preference) {
   .answer { transition: opacity 0.25s; }
@@ -740,5 +715,3 @@ button { cursor: pointer; }
   .choice__input:checked + .choice__body:hover { border-color: var(--ink); }
   .answer__input:checked + .answer__body:hover { border-color: var(--player); }
 }
-
-

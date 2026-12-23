@@ -4,7 +4,6 @@ const game = {
     { number: 1, score: 0 },
     { number: 2, score: 0 },
   ],
-  subjectId: GAME_DATA.settings.defaultSubject,
   questionsPerPlayer: GAME_DATA.settings.defaultQuestionsPerPlayer,
   questionQueue: [],
   turnIndex: 0,
@@ -22,13 +21,13 @@ function showScreen(id) {
 document.querySelectorAll("[data-goto]").forEach(function (button) {
   button.addEventListener("click", function (event) {
     event.preventDefault();
+    stopTimer(); 
     const target = button.dataset.goto;
     if (target === "players") showPlayers();
     else if (target === "subject") showSubject();
     else showScreen(target);
   });
 });
-showScreen("home");
 
 const playerList = document.querySelector("#player-list");
 const SMILEY =
@@ -114,15 +113,7 @@ function showSubject() {
   updateSummary();
   showScreen("subject");
 }
-//radio buttons update of the note
-const subjectRadios = document.querySelectorAll('input[name="subject"]');
-for (let i = 0; i < subjectRadios.length; i++) {
-  subjectRadios[i].addEventListener("change", function () {
-    game.subjectId = subjectRadios[i].value;
-    updateSummary();
-  });
-}
-
+// the length radio buttons update the note
 const lengthRadios = document.querySelectorAll('input[name="questions"]');
 for (let i = 0; i < lengthRadios.length; i++) {
   lengthRadios[i].addEventListener("change", function () {
