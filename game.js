@@ -4,12 +4,61 @@ const game = {
     { number: 1, score: 0 },
     { number: 2, score: 0 },
   ],
-  questionsPerPlayer: GAME_DATA.settings.defaultQuestionsPerPlayer,
+  // the HTML decides the default (the radio button with "checked")
+  questionsPerPlayer: Number(
+    document.querySelector('input[name="questions"]:checked').value,
+  ),
   questionQueue: [],
   turnIndex: 0,
   selectedIndex: null,
   history: [],
 };
+
+// SMALL HELPERS
+function findSubject(id) {
+  return GAME_DATA.subjects.find(function (item) {
+    return item.id === id;
+  });
+}
+
+// returns a shuffled COPY of a list, the original stays as it is
+function shuffle(list) {
+  const copy = [];
+  for (let i = 0; i < list.length; i++) {
+    copy.push(list[i]);
+  }
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1)); // random place from 0 to i
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  return copy;
+}
+
+// a copy of a question with its answers in a random order
+// (the position of the right answer is worked out again)
+function prepareQuestion(original) {
+  const positions = [];
+  for (let i = 0; i < original.answers.length; i++) {
+    positions.push(i);
+  }
+  const order = shuffle(positions);
+  const answers = [];
+  let correct = 0;
+  for (let i = 0; i < order.length; i++) {
+    answers.push(original.answers[order[i]]);
+    if (order[i] === original.correct) {
+      correct = i;
+    }
+  }
+  return {
+    question: original.question,
+    answers: answers,
+    correct: correct,
+    explanation: original.explanation,
+  };
+}
 
 // Change screens
 function showScreen(id) {
@@ -21,7 +70,7 @@ function showScreen(id) {
 document.querySelectorAll("[data-goto]").forEach(function (button) {
   button.addEventListener("click", function (event) {
     event.preventDefault();
-    stopTimer(); 
+    stopTimer(); // leaving a running game must not leave the timer running
     const target = button.dataset.goto;
     if (target === "players") showPlayers();
     else if (target === "subject") showSubject();
@@ -128,24 +177,37 @@ function startGame() {
   game.questionsPerPlayer = Number(
     document.querySelector('input[name="questions"]:checked').value,
   );
+  const subject = findSubject(subjectId);
 
-  // loops thru every "subjects" array to find the right one
-  const subject = GAME_DATA.subjects.find(function (item) {
-    return item.id === subjectId;
-  });
-
-  // pool becomes the array of questions in the right subjects array element
-  let pool = subject.questions;
+  // pool = all questions we may use, in a random order
+  let pool = [];
   if (subject.mixOf) {
-    pool = [];
-    for (let i = 0; i < GAME_DATA.subjects[0].questions.length; i++) {
-      pool.push(GAME_DATA.subjects[0].questions[i]);
-      pool.push(GAME_DATA.subjects[1].questions[i]);
-      pool.push(GAME_DATA.subjects[2].questions[i]);
+    // Mixed: shuffle every subject in the mixOf list, then take one question
+    // from each of them in turn
+    const lists = [];
+    let longest = 0;
+    for (let s = 0; s < subject.mixOf.length; s++) {
+      const list = shuffle(findSubject(subject.mixOf[s]).questions);
+      lists.push(list);
+      if (list.length > longest) longest = list.length;
     }
+    for (let i = 0; i < longest; i++) {
+      for (let s = 0; s < lists.length; s++) {
+        if (i < lists[s].length) {
+          pool.push(lists[s][i]);
+        }
+      }
+    }
+  } else {
+    pool = shuffle(subject.questions);
   }
+
+  // the first "total" questions of the pool, each with shuffled answers
   const total = game.questionsPerPlayer * game.players.length;
-  game.questionQueue = pool.slice(0, total);
+  game.questionQueue = [];
+  for (let i = 0; i < total; i++) {
+    game.questionQueue.push(prepareQuestion(pool[i]));
+  }
   for (let i = 0; i < game.players.length; i++) {
     game.players[i].score = 0;
   }

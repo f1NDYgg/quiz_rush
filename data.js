@@ -2,8 +2,7 @@ const GAME_DATA = {
   "settings": {
     "secondsPerQuestion": 20,
     "pointsPerCorrectAnswer": 10,
-    "maxPlayers": 4,
-    "defaultQuestionsPerPlayer": 3
+    "maxPlayers": 4
   },
 
   "subjects": [
