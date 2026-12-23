@@ -1,8 +1,8 @@
 // state object
 const game = {
   players: [
-    { number: 1, score: 0 },
-    { number: 2, score: 0 },
+    { number: 1, name: "", score: 0 },
+    { number: 2, name: "", score: 0 },
   ],
   // the HTML decides the default (the radio button with "checked")
   questionsPerPlayer: Number(
@@ -15,6 +15,11 @@ const game = {
 };
 
 // SMALL HELPERS
+// the name to show: what was typed, or "Player 1", "Player 2" ...
+function playerName(player) {
+  return player.name.trim() || "Player " + player.number;
+}
+
 function findSubject(id) {
   return GAME_DATA.subjects.find(function (item) {
     return item.id === id;
@@ -103,7 +108,23 @@ function showPlayers() {
       player.number +
       "</span>" +
       removeButton +
-      "</div>";
+      "</div>" +
+      '<label class="player-card__name-label" for="name-' +
+      player.number +
+      '">Name</label>' +
+      '<input class="field-input" id="name-' +
+      player.number +
+      '" type="text" maxlength="20" placeholder="Player ' +
+      player.number +
+      '">';
+
+    // the typed name is saved in the player record
+    const nameInput = card.querySelector("input");
+    nameInput.value = player.name; // set as a value, never as HTML
+    nameInput.addEventListener("input", function () {
+      player.name = nameInput.value;
+    });
+
     if (removeButton !== "") {
       card.querySelector("button").addEventListener("click", removePlayer);
     }
@@ -130,7 +151,7 @@ function showPlayers() {
 }
 
 function addPlayer() {
-  game.players.push({ number: game.players.length + 1, score: 0 });
+  game.players.push({ number: game.players.length + 1, name: "", score: 0 });
   showPlayers();
 }
 
@@ -232,8 +253,9 @@ function showTurn() {
 
   //filling notes
   document.querySelector("#game").className = "screen player-" + player.number;
-  document.querySelector("#game-title").innerHTML =
-    SMILEY + "It's Player " + player.number + "'s turn";
+  const title = document.querySelector("#game-title");
+  title.innerHTML = SMILEY;
+  title.append("It's " + playerName(player) + "'s turn"); // append adds plain text, so a typed name is safe
   document.querySelector("#game-meta").textContent =
     "Question " + (game.turnIndex + 1) + " out of " + game.questionQueue.length;
   document.querySelector("#score-value").textContent = player.score;
@@ -334,21 +356,24 @@ function showResults() {
     }
   }
   //'and' if multiple winners
-  let winnerNames = "";
+  const resultsTitle = document.querySelector("#results-title");
+  resultsTitle.replaceChildren();
   for (let i = 0; i < winners.length; i++) {
     if (i > 0) {
-      winnerNames += ' <span class="winners__and">and</span> ';
+      const and = document.createElement("span");
+      and.className = "winners__and";
+      and.textContent = "and";
+      resultsTitle.append(" ");
+      resultsTitle.appendChild(and);
+      resultsTitle.append(" ");
     }
-    winnerNames +=
-      '<span class="winner player-' +
-      winners[i].number +
-      '">' +
-      '<svg class="shape shape--lg" aria-hidden="true"><use href="#s-smiley"/></svg>' +
-      "Player " +
-      winners[i].number +
-      "</span>";
+    const winner = document.createElement("span");
+    winner.className = "winner player-" + winners[i].number;
+    winner.innerHTML =
+      '<svg class="shape shape--lg" aria-hidden="true"><use href="#s-smiley"/></svg>';
+    winner.append(playerName(winners[i])); // plain text, so a typed name is safe
+    resultsTitle.appendChild(winner);
   }
-  document.querySelector("#results-title").innerHTML = winnerNames;
 
   if (winners.length === 1) {
     document.querySelector("#winners-label").textContent = "Game over · Winner";
@@ -383,15 +408,14 @@ function showResults() {
       "</span>" +
       SMILEY +
       '<div class="standing__main">' +
-      '<span class="standing__name">Player ' +
-      sorted[i].number +
-      "</span>" +
+      '<span class="standing__name"></span>' +
       '<div class="bar"><div class="bar__fill"></div></div>' +
       "</div>" +
       '<span class="standing__score">' +
       sorted[i].score +
       "<small>pts</small></span>";
 
+    row.querySelector(".standing__name").textContent = playerName(sorted[i]);
     row.querySelector(".bar__fill").style.setProperty("--pct", percent + "%");
     standings.appendChild(row);
   }
@@ -412,11 +436,10 @@ function showReview() {
     card.innerHTML =
       '<p class="qcard__meta">' +
       SMILEY +
-      "Q" +
-      (number + 1) +
-      " · Player " +
-      player.number +
       '</p><h2 class="qcard__question"></h2><ul class="answer-list"></ul>';
+    card
+      .querySelector(".qcard__meta")
+      .append("Q" + (number + 1) + " · " + playerName(player));
     card.querySelector(".qcard__question").textContent = question.question;
     const list = card.querySelector(".answer-list");
     for (let index = 0; index < question.answers.length; index++) {
