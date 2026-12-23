@@ -764,3 +764,25 @@ button { cursor: pointer; }
 .reveal[data-kind="wrong"] .reveal__status strong { color: var(--wrong); }
 .reveal[data-kind="timeout"] .reveal__status strong { color: var(--warn-text); }
 .reveal__text { max-width: 560px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+
+/* ===== FOCUS (keyboard users) ======================================== */
+[tabindex="-1"]:focus { outline: none; }   /* headings that JS focuses when a screen opens */
+
+/* ===== 16. REVIEW COLUMNS ON SMALLER SCREENS ========================= */
+@media (max-width: 900px) {
+  .review-grid[data-players="3"],
+  .review-grid[data-players="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== 17. PHONES ==================================================== */
+@media (max-width: 600px) {
+  .screen { padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); }
+  .question { font-size: 24px; }
+  .answers { gap: 12px; }
+  .answer { flex-basis: 100%; }
+  .answer__body { min-height: 64px; }
+  .reveal { min-height: 84px; }
+  .reveal__status { font-size: 18px; }
+  .reveal__text { font-size: 15px; }
+  .review-grid[data-players] { grid-template-columns: minmax(0, 1fr); }
+}

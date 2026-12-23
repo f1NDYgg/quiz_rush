@@ -72,6 +72,10 @@ function showScreen(id) {
   for (let i = 0; i < screens.length; i++) {
     screens[i].hidden = screens[i].id !== id;
   }
+  // move the keyboard focus to the heading of the new screen
+  const heading = document.querySelector("#" + id + "-title");
+  heading.setAttribute("tabindex", "-1");
+  heading.focus();
 }
 document.querySelectorAll("[data-goto]").forEach(function (button) {
   button.addEventListener("click", function (event) {
