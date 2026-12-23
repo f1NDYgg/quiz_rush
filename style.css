@@ -24,6 +24,9 @@
   --p2: #FFA18C;  --p2-tint: #FEE2E2;
   --p3: #5FD997;  --p3-tint: #CDF3E0;
   --p4: #B79BFF;  --p4-tint: #E5D9FF;
+  --correct: #16A34A;  --correct-tint: #DCFCE7;
+  --wrong: #DC2626;    --wrong-tint: #FEE2E2;
+  --warn-text: #B45309;
 
   /* shape language */
   --shadow: 0 10px 30px rgba(30, 27, 46, 0.07);
@@ -53,6 +56,9 @@
   --p2: #FFA18C;  --p2-tint: #4A1B1B;
   --p3: #5FD997;  --p3-tint: #133A27;
   --p4: #B79BFF;  --p4-tint: #2E2150;
+  --correct: #4ADE80;  --correct-tint: #064E3B;
+  --wrong: #F87171;    --wrong-tint: #7F1D1D;
+  --warn-text: #FBBF24;
 
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
 
@@ -729,3 +735,32 @@ button { cursor: pointer; }
   font-size: 18px;
   font-weight: 600;
 }
+
+.answer__icon { width: 26px; height: 26px; flex: none; --tick-fg: var(--surface); }
+.answers.is-locked .answer { pointer-events: none; }
+.answers.is-revealed .answer.is-correct .answer__body { background: var(--correct-tint); border-color: var(--correct); }
+.answers.is-revealed .answer.is-correct .answer__body .answer__key { background: var(--correct); color: var(--on-accent); }
+.answers.is-revealed .answer.is-correct .answer__icon { color: var(--correct); }
+.answers.is-revealed .answer.is-wrong .answer__body { background: var(--wrong-tint); border-color: var(--wrong); }
+.answers.is-revealed .answer.is-wrong .answer__body .answer__key { background: var(--wrong); color: var(--on-accent); }
+.answers.is-revealed .answer.is-wrong .answer__icon { color: var(--wrong); }
+.answers.is-revealed .answer.is-dim { opacity: 0.5; }
+
+.reveal {
+  width: 100%;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+.reveal.is-visible { visibility: visible; opacity: 1; }
+.reveal__status { font-size: 20px; }
+.reveal__status strong { font-weight: 800; }
+.reveal[data-kind="correct"] .reveal__status strong { color: var(--correct); }
+.reveal[data-kind="wrong"] .reveal__status strong { color: var(--wrong); }
+.reveal[data-kind="timeout"] .reveal__status strong { color: var(--warn-text); }
+.reveal__text { max-width: 560px; font-size: 16px; line-height: 1.45; color: var(--muted); }

@@ -11,6 +11,7 @@ const game = {
   questionQueue: [],
   turnIndex: 0,
   selectedIndex: null,
+  submitted: false, // true when the turn is finished and the result is shown
   history: [],
 };
 
@@ -250,6 +251,7 @@ function showTurn() {
   const question = game.questionQueue[game.turnIndex];
   const player = currentPlayer();
   game.selectedIndex = null;
+  game.submitted = false;
 
   //filling notes
   document.querySelector("#game").className = "screen player-" + player.number;
@@ -261,8 +263,13 @@ function showTurn() {
   document.querySelector("#score-value").textContent = player.score;
   document.querySelector("#question-text").textContent = question.question;
 
-  answersBox.replaceChildren(); //empty answers list from last game
+  answersBox.replaceChildren(); //empty answers list from last turn
+  answersBox.classList.remove("is-locked", "is-revealed");
+  document.querySelector("#reveal").classList.remove("is-visible");
+  submitButton.textContent = "Submit answer";
   submitButton.disabled = true;
+  document.querySelector("#action-note").textContent =
+    "Pick an answer, then press Submit. You can change it until time runs out.";
   for (let i = 0; i < question.answers.length; i++) {
     const text = question.answers[i];
     const label = document.createElement("label"); // label cuz it makes clicking anywhere possible
@@ -282,7 +289,14 @@ function showTurn() {
   }
   startTimer();
 }
-submitButton.addEventListener("click", finishTurn);
+// the same button has two jobs: Submit first, then Next
+submitButton.addEventListener("click", function () {
+  if (game.submitted) {
+    nextTurn();
+  } else {
+    finishTurn();
+  }
+});
 
 let timerId = null; // the id that setInterval gives us
 let deadline = 0;
@@ -309,15 +323,20 @@ function tick() {
   );
 
   if (msLeft === 0) {
-    finishTurn(); // time is up: send what is selected (maybe nothing)
+    finishTurn(true); // time is up: send what is selected (maybe nothing)
   }
 }
-function finishTurn() {
+
+// timedOut is true when the timer ended the turn, and empty when Submit did
+function finishTurn(timedOut) {
+  if (game.submitted) return; // a turn can only finish once
+  game.submitted = true;
   stopTimer();
   const player = currentPlayer();
   const question = game.questionQueue[game.turnIndex];
+  const correct = game.selectedIndex === question.correct;
   // +10
-  if (game.selectedIndex === question.correct) {
+  if (correct) {
     player.score += GAME_DATA.settings.pointsPerCorrectAnswer;
   }
   // for review
@@ -325,7 +344,76 @@ function finishTurn() {
     playerIndex: game.turnIndex % game.players.length,
     selectedIndex: game.selectedIndex,
   });
+  showReveal(question, correct, timedOut);
+}
 
+// adds the tick or cross picture at the end of an answer card
+function addMark(card, symbolId) {
+  const mark = document.createElement("span");
+  mark.innerHTML =
+    '<svg class="answer__icon" aria-hidden="true"><use href="#' +
+    symbolId +
+    '"/></svg>';
+  card.querySelector(".answer__body").appendChild(mark);
+}
+
+// shows if the answer was right, the right answer and the explanation
+function showReveal(question, correct, timedOut) {
+  answersBox.classList.add("is-locked", "is-revealed");
+  const cards = answersBox.querySelectorAll(".answer");
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].querySelector("input").disabled = true;
+    if (i === question.correct) {
+      cards[i].classList.add("is-correct");
+      addMark(cards[i], "tick");
+    } else if (i === game.selectedIndex) {
+      cards[i].classList.add("is-wrong");
+      addMark(cards[i], "cross");
+    } else {
+      cards[i].classList.add("is-dim");
+    }
+  }
+
+  let kind = "wrong";
+  let message = "Wrong answer.";
+  let detail = "The right answer is " + question.answers[question.correct] + ".";
+  if (correct) {
+    kind = "correct";
+    message =
+      "Correct! +" + GAME_DATA.settings.pointsPerCorrectAnswer + " points.";
+    detail = "";
+  } else if (game.selectedIndex === null) {
+    kind = "timeout";
+    message = "No answer was sent.";
+  }
+  if (timedOut) message = "Time's up! " + message;
+
+  const reveal = document.querySelector("#reveal");
+  reveal.dataset.kind = kind;
+  const status = document.querySelector("#reveal-status");
+  status.innerHTML = "<strong></strong> <span></span>";
+  status.querySelector("strong").textContent = message;
+  status.querySelector("span").textContent = detail;
+  document.querySelector("#reveal-text").textContent = question.explanation;
+  reveal.classList.add("is-visible");
+  document.querySelector("#score-value").textContent = currentPlayer().score;
+
+  // the button becomes Next. It stays off for half a second, so a quick
+  // double click on Submit cannot skip the result
+  if (game.turnIndex === game.questionQueue.length - 1) {
+    submitButton.textContent = "See results";
+  } else {
+    submitButton.textContent = "Next question";
+  }
+  submitButton.disabled = true;
+  setTimeout(function () {
+    if (game.submitted) submitButton.disabled = false;
+  }, 500);
+  document.querySelector("#action-note").textContent =
+    "Take your time, then press the button.";
+}
+
+function nextTurn() {
   game.turnIndex += 1;
   if (game.turnIndex < game.questionQueue.length) {
     showTurn();

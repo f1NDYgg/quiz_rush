@@ -29,6 +29,7 @@
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="var(--tick-fg)" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.5 3.5 6.5-7.5" fill="none" stroke="var(--tick-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -193,6 +194,12 @@
 
     <div class="answers" id="answers" role="radiogroup" aria-labelledby="question-text"></div>
 
+    <!-- Shown after Submit (or when time is up): result, right answer and explanation -->
+    <div class="reveal" id="reveal" data-kind="">
+      <p class="reveal__status" id="reveal-status"></p>
+      <p class="reveal__text" id="reveal-text"></p>
+    </div>
+
 
     <div class="submit-area">
       <button class="btn btn--primary" type="button" id="action-button" disabled>Submit answer</button>
@@ -329,7 +336,7 @@
         <span class="how-card__num">3</span>
         <div class="how-card__body">
           <h2 class="how-card__title">Take turns</h2>
-          <p class="how-card__text">On your turn pick one of four answers. You can change it until the timer ends, then submit. If time runs out, your current choice is sent. You can review all answers afterward on the review screen.</p>
+          <p class="how-card__text">On your turn pick one of four answers. You can change it until the timer ends, then submit. If time runs out, your current choice is sent. After you submit, the right answer and a short explanation stay on screen until you press Next. You can review all answers afterward on the review screen.</p>
         </div>
         <div class="how-card__visual" aria-hidden="true"><span class="time-pill">0:12</span></div>
       </li>
